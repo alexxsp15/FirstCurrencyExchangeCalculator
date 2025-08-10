@@ -5,6 +5,7 @@ from PyQt6.QtWidgets import QApplication, QMainWindow, QLabel, QPushButton, QWid
     QHBoxLayout
 
 
+
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
@@ -48,16 +49,62 @@ class MainWindow(QMainWindow):
             
             QComboBox::drop-down {
             width: 25px;
+            background-color: #9B7EBD;
             }
             
-            QComboBox QAbstractView {
-        
+            QComboBox::down-arrow {
+            image: url(C:/pycharm_study/CurrencyExchangeCalculator/icons8-down-arrow-50.png); 
+            width: 30px;
+            height: 25px;
+            }
+            
+            QComboBox QAbstractItemView {
+            border: 3px solid #7F55B1;
+            border-radius: 2px;
+            }
+            """)
+
+        self.lineedits = [self.line1, self.line2]
+        for l in self.lineedits:
+            l.setPlaceholderText("Enter your value here...")
+            l.setFixedSize(400, 40)
+            l.setStyleSheet("""
+            QLineEdit {
+            color: #FFE1E0;
+            background-color: #9B7EBD;
+            border: 3px solid #7F55B1;
+            border-radius: 2px;
+            font-size: 20px;
+            padding: 4px;
+            selection-background-color: #7F55B1; 
+            selection-color: #ffffff;  
             }
             """)
 
         buttonLayout = QHBoxLayout()
         self.confirmButton = QPushButton("ok")
         buttonLayout.addWidget(self.confirmButton)
+
+        self.confirmButton.setFixedSize(80, 80)
+        self.confirmButton.setStyleSheet("""
+          QPushButton {
+          color: #FFE1E0;
+          background-color: #7F55B1;
+          border: solad 3px;
+          border-radius: 40px;
+          font-size: 20px;
+          }
+          
+          QPushButton:hover {
+          background-color: #8E66C4; 
+          }
+
+          QPushButton:pressed {
+          background-color: #6B4497; 
+          }
+          """)
+
+        self.line1.textChanged.connect()
 
         stuffLayout.addLayout(layout1)
         stuffLayout.addLayout(buttonLayout)
@@ -68,6 +115,9 @@ class MainWindow(QMainWindow):
         mainWidget.setLayout(mainLayout)
         self.setCentralWidget(mainWidget)
         self.showMaximized()
+
+    def calkulate(self):
+        pass
 
 app = QApplication(sys.argv)
 window = MainWindow()
