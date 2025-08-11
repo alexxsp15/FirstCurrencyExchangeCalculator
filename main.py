@@ -1,9 +1,7 @@
 import sys
-from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QIcon
-from PyQt6.QtWidgets import QApplication, QMainWindow, QLabel, QPushButton, QWidget, QComboBox, QLineEdit, QVBoxLayout, \
-    QHBoxLayout
-
+from PyQt6.QtWidgets import QApplication, QMainWindow, QPushButton, QWidget, QComboBox, QLineEdit, QVBoxLayout, \
+    QHBoxLayout, QMessageBox
 
 
 class MainWindow(QMainWindow):
@@ -90,7 +88,7 @@ class MainWindow(QMainWindow):
           QPushButton {
           color: #FFE1E0;
           background-color: #7F55B1;
-          border: solad 3px;
+          border: solid 3px;
           border-radius: 40px;
           font-size: 20px;
           }
@@ -104,7 +102,7 @@ class MainWindow(QMainWindow):
           }
           """)
 
-        self.line1.textChanged.connect()
+        self.confirmButton.clicked.connect(self.calkulate)
 
         stuffLayout.addLayout(layout1)
         stuffLayout.addLayout(buttonLayout)
@@ -117,7 +115,47 @@ class MainWindow(QMainWindow):
         self.showMaximized()
 
     def calkulate(self):
-        pass
+        text_value = self.line1.text().strip()
+
+        if not text_value:
+            QMessageBox.critical(self, "Error!", "You didn't fill in the fields!")
+            return
+
+        try:
+            value = float(text_value)
+        except ValueError:
+            QMessageBox.critical(self, "Error!", "The fields must contain only numbers!")
+            return
+
+        chosen_value1 = self.dropDown1.currentIndex()
+        chosen_value2 = self.dropDown2.currentIndex()
+
+        dollar = 41.4
+        euro = 48.2
+
+        if chosen_value1 == chosen_value2:
+            QMessageBox.critical(self, "Error!", "You have selected the same currency!")
+            return
+
+        if chosen_value1 == 0:
+            if chosen_value2 == 1:
+                res = value / dollar
+            elif chosen_value2 == 2:
+                res = value / euro
+
+        elif chosen_value1 == 1:
+            if chosen_value2 == 0:
+                res = value * dollar
+            elif chosen_value2 == 2:
+                res = (value * dollar) / euro
+
+        elif chosen_value1 == 2:
+            if chosen_value2 == 0:
+                res = value * euro
+            elif chosen_value2 == 1:
+                res = (value * euro) / dollar
+
+        self.line2.setText(str(round(res, 2)))
 
 app = QApplication(sys.argv)
 window = MainWindow()
